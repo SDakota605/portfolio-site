@@ -1,0 +1,9 @@
+{
+  // Static Astro site served with Workers Static Assets (no Worker code needed).
+  "name": "portfolio-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

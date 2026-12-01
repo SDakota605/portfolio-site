@@ -2,7 +2,7 @@
 
 Source for Blake Reimnitz's portfolio: automation, data engineering and AI projects, plus resume and consulting pages.
 
-Built with [Astro](https://astro.build) as a fully static site and deployed on Cloudflare Pages. The look ("Blueprint Console") is a navy drafting grid with Inter Tight and JetBrains Mono, an ember accent and terminal touches.
+Built with [Astro](https://astro.build) as a fully static site and deployed on Cloudflare Workers as static assets. The look ("Blueprint Console") is a navy drafting grid with Inter Tight and JetBrains Mono, an ember accent and terminal touches.
 
 ## Run it locally
 
@@ -53,12 +53,16 @@ caseStudy: false                # true = the Markdown body below becomes /projec
 
 The Home page, the Projects page, its filters and the terminal panel all update from these files. To rotate the featured set, move `featured: true` between projects.
 
-## Deploy (Cloudflare Pages)
+## Deploy (Cloudflare Workers, static assets)
 
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**, then pick this repo.
-2. Framework preset **Astro**; build command `npm run build`; output directory `dist`.
-3. Deploy. Every push to `main` redeploys automatically, and pull requests get preview URLs.
-4. Custom domain: **Custom domains** → add the domain. If it's registered at Cloudflare, DNS is set up for you. Then update `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`.
+The site deploys as a Worker that serves the built `dist/` folder (`wrangler.jsonc`). That is Cloudflare's recommended path for new static sites; Pages is now its legacy option.
+
+1. Cloudflare dashboard → **Workers & Pages** → **Create application** → **Connect GitHub**, then pick this repo.
+2. Build command `npm run build`; deploy command `npx wrangler deploy`.
+3. Deploy. Every push to `main` builds and redeploys automatically.
+4. Custom domain: Worker → **Settings** → **Domains & Routes** → add the domain. If it's registered at Cloudflare, DNS is set up for you. Then update `site` in `astro.config.mjs` and the sitemap line in `public/robots.txt`.
+
+To deploy by hand: `npm run build && npx wrangler deploy`.
 
 ## To do before launch
 
