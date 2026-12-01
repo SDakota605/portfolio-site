@@ -10,6 +10,8 @@ blurb: Deposition transcripts in, a 30-line summary out. Every line cited to pag
 shows: client-style scoping, LLM citations and evals, guardrails for a regulated industry
 stack: Claude API · FastAPI · Postgres + pgvector · DeepEval
 shot: APP SCREENSHOT · AT LAUNCH
+image: /images/depo-poc-public-summary.webp
+imageAlt: "The depo-poc public summary for State of Minnesota v. Philip Morris Inc.: the parties, with witnesses shown as Witness A, B and C, then point 1, a conflict on whether nicotine is addictive, with the judge's Supported verdict."
 caseStudy: true
 demo: https://depo.blakereimnitz.com/public   # the public, read-only summaries; everything else is behind Cloudflare Access
 ---

@@ -19,6 +19,8 @@ const projects = defineCollection({
     demo: z.string().url().optional(), // live app; adds an "Open the live demo" button on the case study
     pending: z.string().optional(),   // text when there is no link yet
     shot: z.string().optional(),      // placeholder label for the screenshot slot
+    image: z.string().optional(),     // real screenshot under public/, e.g. /images/x.webp; replaces the placeholder
+    imageAlt: z.string().optional(),  // alt text for `image`
     caseStudy: z.boolean().default(false), // true = the Markdown body becomes /projects/<id>
   }),
 });
