@@ -20,28 +20,52 @@ export const nav = [
   { href: '/work-with-me', label: './work-with-me' },
 ];
 
-const TODO = '[One line: the automation, data or AI result, with a number]';
-
 export const experience = [
-  { when: 'Now', role: 'Independent consultant · Automation & AI', line: TODO },
-  { when: '2026 –', role: 'Sr. Payroll Tax Analyst · Johnson & Johnson', line: TODO },
-  { when: '2025', role: 'Sr. Tax Analyst · ContinuumCloud', line: TODO },
-  { when: '2023', role: 'Sr. Payroll Data Governance Data Analyst · JPMorgan Chase & Co.', line: TODO },
-  { when: '2021 – 2022', role: 'Payroll Tax Analyst · Johnson & Johnson · Payroll Specialist · Bristol Myers Squibb', line: TODO },
+  {
+    when: '2026 – Now',
+    role: 'Payroll Tax Subject Matter Expert (Contract) · Johnson & Johnson',
+    line: 'Payroll tax SME on the divestiture of a J&J business unit: leading UAT of the new entity\'s tax configuration and completing every federal, state and local registration before go-live.',
+  },
+  {
+    when: '2025 – 2026',
+    role: 'Senior Tax Analyst · ContinuumCloud',
+    line: 'Automated reconciliation and payment tracking with Excel and SQL workflows, and built SQL checks that flag jurisdiction mismatches and missing registrations, across filings for 200+ companies in every U.S. state.',
+  },
+  {
+    when: '2024 – 2025',
+    role: 'Senior Payroll Tax Analyst · Johnson & Johnson',
+    line: 'Automated quarterly and year-end tax balancing with Alteryx audit workflows, cutting manual validation time 60%, with multi-state filings reconciled at 100% compliance.',
+  },
+  {
+    when: '2023',
+    role: 'Senior Payroll Data Governance Analyst · J.P. Morgan Chase',
+    line: 'Built SQL-driven automation for payroll data extraction and reporting, Alteryx governance workflows and Tableau dashboards for KPIs and audits; led UAT and data migration during M&A.',
+  },
+  {
+    when: '2022 – 2023',
+    role: 'Payroll Tax Analyst · Johnson & Johnson',
+    line: 'Supported the ADP SmartCompliance and SAP payroll implementation, registering state and local tax accounts and auditing PECI input data before rollout.',
+  },
+  {
+    when: '2021 – 2022',
+    role: 'Payroll Specialist · Bristol Myers Squibb',
+    line: 'Ran bi-weekly payroll for 18,000+ U.S. employees and monthly payroll for 1,000+ in Ireland; led payroll software and reporting automation projects under SOX controls.',
+  },
   {
     when: '2017 – 2020',
     role: 'Earlier: payroll operations and data roles',
-    line: 'Payroll Data Analyst (Insight Global), Payroll Processor (4L Lawfirm Services), Payroll Support Specialist III, Payroll Administrator',
+    line: 'Payroll Data Analyst, Payroll Support Specialist III and Payroll Administrator at Insight Global (weekly payroll for 2,600+ contractors at 99.95% accuracy), then Payroll Processor at 4L Lawfirm Services.',
   },
 ];
 
 export const skills = [
-  { group: 'Automation', items: 'UiPath · Power Automate · Alteryx · Python scripting · process discovery' },
+  { group: 'Automation', items: 'UiPath · Power Automate · Alteryx workflows · Python scripting · Excel VBA · SQL-driven reporting' },
   { group: 'Data', items: 'SQL · pandas · Polars · PostgreSQL · DuckDB · Power BI · Tableau' },
   { group: 'AI', items: 'Claude and OpenAI APIs · RAG · pgvector · MCP · LoRA · evals · local LLMs' },
-  { group: 'Domain', items: 'Payroll tax · SOX · data governance · Workday, ADP, Oracle HCM · multi-country payroll' },
+  { group: 'Domain', items: 'Payroll tax (50 states, Canada, Ireland, Puerto Rico) · SOX · data governance · Workday, ADP SmartCompliance, SAP, Oracle HCM · divestitures and M&A' },
 ];
 
+export const certificationsEarned = 'Alteryx Designer Core · Tableau Desktop Specialist · Advanced SQL for Data Analytics';
 export const certifications =
-  'UiPath Agentic Automation Builder Professional · AWS Solutions Architect – Associate · Claude Certified Architect – Foundations';
-export const education = 'B.S., Florida State University';
+  'Certified Payroll Professional (CPP) · UiPath Agentic Automation Builder Professional · AWS Solutions Architect – Associate · Claude Certified Architect – Foundations';
+export const education = 'B.S., Interdisciplinary Social Sciences (Economics, Statistics, Political Science), Florida State University';

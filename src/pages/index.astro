@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, experience, skills, certifications, education } from '../data/site';
+import { site, experience, skills, certifications, certificationsEarned, education } from '../data/site';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.featured).slice(0, 3);
@@ -17,7 +17,7 @@ const termRows = all.filter((p) => p.data.featured || p.data.status === 'Shipped
     <div class="hero-copy">
       <p class="fig rule dim">Fig. 01 · Automation &amp; AI engineer · Tampa Bay, FL</p>
       <h1>I take automation and AI from <span class="accent">demo</span> to <span class="accent">production</span>, inside the systems a business already runs.</h1>
-      <p class="hero-lede">Four years building automation and analytics for Johnson &amp; Johnson, JPMorgan and Bristol Myers Squibb, after years in payroll, tax and data operations. Now RPA, data pipelines and AI tools whose output is cited and checked.</p>
+      <p class="hero-lede">Nine years in payroll, tax and data operations, including Johnson &amp; Johnson, JPMorgan Chase and Bristol Myers Squibb, automating audits, reconciliations and reporting with SQL, Python and Alteryx. Now RPA, data pipelines and AI tools whose output is cited and checked.</p>
       <div class="btns">
         <a class="btn primary" href={site.resume}>View resume</a>
         <a class="btn" href="#work">See featured work ↓</a>
@@ -113,7 +113,8 @@ const termRows = all.filter((p) => p.data.featured || p.data.status === 'Shipped
         ))}
       </div>
       <div class="creds muted">
-        <p><strong>Certifications in progress:</strong> {certifications}</p>
+        <p><strong>Certifications:</strong> {certificationsEarned}</p>
+        <p><strong>In progress:</strong> {certifications}</p>
         <p><strong>Education:</strong> {education}</p>
       </div>
     </div>

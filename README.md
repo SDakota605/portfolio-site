@@ -66,8 +66,8 @@ To deploy by hand: `npm run build && npx wrangler deploy`.
 
 ## To do before launch
 
-- [ ] `public/resume.pdf` (every resume button links here)
-- [ ] One result line per role in `experience` (`src/data/site.ts`)
+- [x] `public/resume.pdf` (web copy without phone number; every resume button links here)
+- [x] One result line per role in `experience` (`src/data/site.ts`)
 - [ ] `bookingLink` and `startingPrice` in `src/data/site.ts`
 - [ ] Real screenshots in place of the `[… AT LAUNCH]` placeholders
 - [ ] Interest photos and the two `[One line …]` placeholders on the About page

@@ -17,7 +17,7 @@ caseStudy: true
 
 A litigation team gets a 300-page deposition and needs to know what it says, what the other side will do with it, and where the witness contradicted the record. By hand that takes a paralegal most of a day, and nothing is trusted without a page and line to check it against.
 
-I scoped and built it the way I'd run it for a client, drawing on four years building automation and analytics for Johnson & Johnson, JPMorgan and Bristol Myers Squibb.
+I scoped and built it the way I'd run it for a client, drawing on nine years of payroll, tax and data work at companies including Johnson & Johnson, JPMorgan Chase and Bristol Myers Squibb.
 
 ## What I built
 
