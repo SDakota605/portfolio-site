@@ -5,7 +5,7 @@ export const site = {
   title: 'Blake Reimnitz — Automation & AI engineer',
   description:
     'Automation and AI engineer in Tampa Bay. RPA, data pipelines and AI tools whose output is cited and checked. Open to forward deployed engineering, AI automation and data roles.',
-  email: 'reimnitz123@gmail.com',
+  email: 'blakereimnitz@gmail.com',
   linkedin: 'https://www.linkedin.com/in/blake-reimnitz-052852b7/',
   github: 'https://github.com/SDakota605',
   resume: '/resume.pdf', // drop the PDF into public/resume.pdf

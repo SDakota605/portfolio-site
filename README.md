@@ -71,4 +71,4 @@ To deploy by hand: `npm run build && npx wrangler deploy`.
 - [ ] `bookingLink` and `startingPrice` in `src/data/site.ts`
 - [ ] Real screenshots in place of the `[… AT LAUNCH]` placeholders
 - [ ] Interest photos and the two `[One line …]` placeholders on the About page
-- [ ] Custom domain, then update `site` in `astro.config.mjs`
+- [x] Custom domain blakereimnitz.com (and www) attached to the Worker
