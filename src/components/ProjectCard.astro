@@ -15,7 +15,9 @@ const statusClass = `st-${p.status.toLowerCase().replace(' ', '-')}`;
 ---
 <article class="panel sheet" data-tags={p.tags.join(' ')}>
   {variant === 'sheet' && (
-    <div class="shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>
+    p.image
+      ? <img class="shot shot-img" src={p.image} alt={p.imageAlt ?? `${p.title} screenshot`} loading="lazy" />
+      : <div class="shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>
   )}
   <div class="body">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">

@@ -30,7 +30,9 @@ const { Content } = await render(project);
         <a class={p.demo ? 'btn' : 'btn primary'} href={p.repo ?? site.github}>Follow the build on GitHub</a>
         <a class="btn" href={site.resume}>Download resume</a>
       </div>
-      <div class="panel shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>
+      {p.image
+        ? <img class="panel shot-img" src={p.image} alt={p.imageAlt ?? `${p.title} screenshot`} width="1227" height="931" loading="eager" />
+        : <div class="panel shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>}
     </header>
     <div class="wrap">
       <div class="prose"><Content /></div>
@@ -50,6 +52,7 @@ const { Content } = await render(project);
   .cs-note { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 16px; color: var(--muted); }
   .pulse { flex: none; width: 8px; height: 8px; background: var(--accent); }
   .shot { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; color: var(--faint); margin-top: 12px; }
+  .shot-img { display: block; width: 100%; height: auto; margin-top: 12px; padding: 0; }
   .prose { margin: 0 auto; }
   article > .wrap > .prose { max-width: 832px; }
   .section { max-width: 880px; }
