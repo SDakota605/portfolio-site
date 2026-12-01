@@ -18,21 +18,22 @@ caseStudy: true
 
 A litigation team gets a 300-page deposition and needs to know what it says, what the other side will do with it, and where the witness contradicted the record. Done by hand that takes a paralegal most of a day, and nothing in the result is trusted without a page and line to check it against. The tool is for any lawyer or paralegal who has to do that work, at a firm of any size.
 
-I scoped and built it the way I'd run it for a client, drawing on nine years of payroll, tax and data work at companies including Johnson & Johnson, JPMorgan Chase and Bristol Myers Squibb. How the scope was set is on the [decisions page](/projects/depo-poc/decisions); this page is the design as built, not the history.
+I scoped and built it the way I'd run it for a client, drawing on four years building automation and analytics for Johnson & Johnson, JPMorgan and Bristol Myers Squibb. How the scope was set is on the [decisions page](/projects/depo-poc/decisions); this page is the design as built, not the history.
 
 ## What I built
 
 Give it the depositions from a case and get back a summary a paralegal can approve in minutes: the main points, what each side said about each, and where they conflict. Every row is an issue, a quote from each side with its page and line in the transcript, and a status: **Conflict** (the sides disagree), **Confirmed** (they agree), **Gap** (only one side addressed it) or **Admission** (a witness conceded a point against their own side). The whole summary fits in 30 lines.
 
-*Minnesota v. Philip Morris Inc.* (D. Minn., 1997). Witnesses: Merlo (Philip Morris, SVP Corporate Affairs, defense) and Samet (epidemiologist, plaintiff expert).
+*Minnesota v. Philip Morris Inc.* (D. Minn., 1997). Witnesses: Richard Hurt, M.D. (Mayo Clinic physician, plaintiff expert); Cathy Ellis, Ph.D. (Philip Morris, SVP Research and Development, defense, two volumes); Bennett LeBow (Liggett Group, defense, two volumes).
 
-| # | Issue | Defense says | Plaintiff says | Status |
-|---|---|---|---|---|
-| 1 | Youth marketing surveys | "We have not marketed to minors since the 1950s" `Merlo 112:4` | "Brand share among 12–17-year-olds tracked quarterly" `Samet 58:19` | Conflict |
-| 2 | Magazine readership rule | "We skip titles with 15% or more under-21 readers" `Merlo 140:2` | — | Gap |
-| 3 | Addiction | "Smoking is not addictive" `Merlo 203:11` | "Nicotine meets every criterion" `Samet 77:3` | Conflict |
+| # | Issue | Plaintiff says | Defense says | Status | Check |
+|---|---|---|---|---|---|
+| 1 | Whether nicotine produces dependence or addiction | "The vast majority of smokers in this state continue to use cigarettes because of nicotine." `Hurt 627:18` | Asked whether Philip Morris believes nicotine can produce dependence or addiction: "Under pharmacologically objective criteria, no." `Ellis vol. 2, 441:10` | Conflict | Both supported |
+| 7 | Public statements versus internal knowledge | "What they said publicly does not match up with what they talked about internally." `Hurt 524:15` | On a 1968 Tobacco Institute statement: "No, I do not believe it to be a truthful statement." `LeBow vol. 2, 364:18` | Confirmed | Supported; partial |
+| 9 | Smoking and lung cancer causation | — | "As a scientist, absent a animal model, absent an understanding of the mechanism, I have to say I don't know." `Ellis vol. 1, 135:2` | Gap | Supported |
+| 25 | Access to Liggett's scientific information | — | "I at all times had access to everything, if I wanted it." `LeBow vol. 1, 130:7` | Admission | Supported |
 
-<p class="note">Illustrative. Quotes and cites are placeholders until the first real run; the format is the real one. Each cite opens the transcript at that line, and supporting testimony sits folded under its point so the main view stays short.</p>
+<p class="note">Four of the 30 points from run 1 on the Set A depositions, the run the real-case numbers below come from. Quotes are the witness's words as cited; the Check column is the second model's verdict on whether the cited lines support each side's statement. In the app each cite opens the transcript at that line, and supporting testimony sits folded under its point so the main view stays short.</p>
 
 It works on one deposition or several from the same case. With one, it sets the witness's answers against what counsel put to them and flags internal inconsistencies. With several, it compares sides. Before a reviewer sees anything, a second model reads every statement against its cited lines and marks it supported, partial or unsupported; unsupported statements are flagged, never dropped. The reviewer approves, edits or rejects each point, and nothing is exported to the firm's file (Word or PDF) until every point is approved.
 
