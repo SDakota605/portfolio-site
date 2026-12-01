@@ -51,11 +51,6 @@ export const experience = [
     role: 'Payroll Specialist · Bristol Myers Squibb',
     line: 'Ran bi-weekly payroll for 18,000+ U.S. employees and monthly payroll for 1,000+ in Ireland; led payroll software and reporting automation projects under SOX controls.',
   },
-  {
-    when: '2017 – 2020',
-    role: 'Earlier: payroll operations and data roles',
-    line: 'Payroll Data Analyst, Payroll Support Specialist III and Payroll Administrator at Insight Global (weekly payroll for 2,600+ contractors at 99.95% accuracy), then Payroll Processor at 4L Lawfirm Services.',
-  },
 ];
 
 export const skills = [
