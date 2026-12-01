@@ -23,7 +23,7 @@ const { Content } = await render(project);
       <h1>{p.title}</h1>
       <p class="cs-lede">{p.blurb}</p>
       {p.status !== 'Shipped' && (
-        <p class="panel cs-note"><span aria-hidden="true" class="pulse"></span>{p.demo ? 'Still in progress: the numbers below are measured, and the missing ones are marked.' : 'The hosted build is underway. The live demo and a recorded walkthrough go up when it ships.'}</p>
+        <p class="panel cs-note"><span aria-hidden="true" class="pulse"></span>{p.demo ? 'Still in progress: the numbers below are measured and change as the build does.' : 'The hosted build is underway. The live demo and a recorded walkthrough go up when it ships.'}</p>
       )}
       <div class="btns">
         {p.demo && <a class="btn primary" href={p.demo}>Open the live demo</a>}

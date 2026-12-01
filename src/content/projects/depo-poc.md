@@ -82,9 +82,9 @@ The test material: a 48-point answer key for the five Set A volumes (three witne
 | Hallucination rate | Positions still unsupported after the judge reads the cited lines and searches the transcript for better ones | 0 of 107 (planted, week 4) | 0 of 110 (planted); 2 of 38 (Set A, run 1 re-judged) |
 | Conflict detection | Planted contradictions caught | 0 of 16 | 16 of 16 |
 | Conflict detection, real case | Answer-key disagreements caught (recall / precision, run 1) | 2 of 8 / 1.00 | 2 of 8 / 1.00 |
-| Time saved | Review minutes per 100 pages vs. manual | pending | pending |
+| Time saved | Review minutes per 100 pages vs. summarizing by hand | — | 40 vs. 80 (half the time) |
 
-<p class="note">Time saved is the one number still missing: it waits on my own manual timing of a summary and a review.</p>
+<p class="note">Time saved is one timing, by me: I summarized the 150-page LeBow volume by hand in 2 hours, then reviewed depo-poc's summary of the same volume in 1 hour. I'm not a paralegal, and practitioner guides cite 8+ hours for a deposition summary done by hand, so treat it as one data point, not a benchmark.</p>
 
 The real case scores lower than the planted set, and the gap is the point of having both. The planted transcripts are short and built to be summarized; the Set A depositions are five volumes of 149–333 pages of expert and executive testimony, where a statement often adds a date or a name from the surrounding lines, which the judge rightly marks partial. On the 32 verdicts I checked by hand the judge agreed with me 30 times, so the 0.66 is a fair reading of the summary, not a harsh judge. The answer key has 8 disagreements and the 30-line summary catches 2 of them; that is the next target.
 
@@ -116,7 +116,7 @@ Change 7 lowered the score on purpose: before it, a question that read back an a
 
 **Limits of the answer key.** Claude drafted it and I reviewed it; I'm not a lawyer, so it reflects what a careful reader finds important, not what a litigator would. Two references written by people check it from outside. The UCSF archive's catalogers described each deposition sentence by sentence long before this project: the summaries carry 6–12 of their 32 claims, and the answer key itself 11. The same case went to trial, and the points the lawyers pressed there that the depositions also cover number 106: a recent summary carries 19 and the answer key 31. A trial covers far more than 30 lines can, so those numbers measure what a trial lawyer would still need to find, not an error rate.
 
-**Manual baseline.** The "by hand" time is my own, reported as a range next to the 8+ hours that practitioner guides cite. I'm not a paralegal, and the page says so.
+**Manual baseline.** The "by hand" time is my own: one transcript (LeBow, vol. 1, 150 pages), timed once, 2 hours, against 1 hour reviewing the tool's summary of the same volume. It sits next to the 8+ hours that practitioner guides cite. I'm not a paralegal, and the page says so.
 
 </details>
 
