@@ -23,10 +23,11 @@ const { Content } = await render(project);
       <h1>{p.title}</h1>
       <p class="cs-lede">{p.blurb}</p>
       {p.status !== 'Shipped' && (
-        <p class="panel cs-note"><span aria-hidden="true" class="pulse"></span>The hosted build is underway. The live demo, a recorded walkthrough and the results below go up when it ships.</p>
+        <p class="panel cs-note"><span aria-hidden="true" class="pulse"></span>{p.demo ? 'Still in progress: the numbers below are measured, and the missing ones are marked.' : 'The hosted build is underway. The live demo and a recorded walkthrough go up when it ships.'}</p>
       )}
       <div class="btns">
-        <a class="btn primary" href={p.repo ?? site.github}>Follow the build on GitHub</a>
+        {p.demo && <a class="btn primary" href={p.demo}>Open the live demo</a>}
+        <a class={p.demo ? 'btn' : 'btn primary'} href={p.repo ?? site.github}>Follow the build on GitHub</a>
         <a class="btn" href={site.resume}>Download resume</a>
       </div>
       <div class="panel shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>

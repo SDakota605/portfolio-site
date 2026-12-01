@@ -16,6 +16,7 @@ const projects = defineCollection({
     shows: z.string(),
     stack: z.string(),
     repo: z.string().url().optional(),
+    demo: z.string().url().optional(), // live app; adds an "Open the live demo" button on the case study
     pending: z.string().optional(),   // text when there is no link yet
     shot: z.string().optional(),      // placeholder label for the screenshot slot
     caseStudy: z.boolean().default(false), // true = the Markdown body becomes /projects/<id>
