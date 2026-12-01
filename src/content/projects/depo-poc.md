@@ -3,7 +3,7 @@ title: depo-poc
 area: AI · Legal
 path: ~/projects/depo-poc
 tags: [ai]
-status: In progress
+status: Shipped
 featured: true
 order: 1
 blurb: Deposition transcripts in, a 30-line summary out. Every line cited to page and line, checked by a second model, approved by a reviewer before export.
