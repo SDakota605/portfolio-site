@@ -1,0 +1,29 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { Content } from './_decisions.md';
+---
+<Base title="Decisions — depo-poc" current="/projects" description="The decision log behind depo-poc: the product pivot, the verification design, the cuts, and the deviations recorded during the build.">
+  <article>
+    <header class="wrap cs-head">
+      <a href="/projects/depo-poc" class="mono" style="font-size:14px">← cd ../depo-poc</a>
+      <p class="fig">Case study · Decisions</p>
+      <h1>How depo-poc was decided</h1>
+      <p class="cs-lede">How the scope was set, what a skeptical review changed, and what the build changed after that.</p>
+    </header>
+    <div class="wrap">
+      <div class="prose"><Content /></div>
+    </div>
+    <section class="wrap section" style="padding-top:40px">
+      <div class="btns"><a class="btn primary" href="/projects/depo-poc">Back to the case study</a><a class="btn" href="/projects">More projects</a></div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .cs-head { max-width: 880px; padding-top: 72px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .cs-head h1 { font-size: clamp(36px, 4.8vw, 56px); letter-spacing: -0.03em; }
+  .cs-lede { font-size: 21px; line-height: 1.55; color: var(--text-2); }
+  .prose { margin: 0 auto; }
+  article > .wrap > .prose { max-width: 832px; }
+  .section { max-width: 880px; }
+</style>
