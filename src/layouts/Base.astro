@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { site, nav } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: string; // nav href to mark as current
+}
+const { title, description = site.description, current } = Astro.props;
+const pageTitle = title ? `${title} — ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/images/headshot-square.webp', Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0B1622" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/" aria-current={current === '/' ? 'page' : undefined}>
+          <span class="mark" aria-hidden="true">BR</span>
+          <span class="mono">blake@reimnitz<span class="accent">:~$</span></span>
+          <span class="sr-only">Blake Reimnitz, home</span>
+        </a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16" /><path d="M4 12h16" /><path d="M4 17h16" /></svg>
+        </button>
+        <nav id="site-nav" aria-label="Main" class="links">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="btn primary mono" href={site.resume}>resume.pdf ↓</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap mono">
+        <span>© {new Date().getFullYear()} Blake Reimnitz · Tampa Bay, FL</span>
+        <span>built with astro · served from cloudflare</span>
+      </div>
+    </footer>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+      const navEl = document.getElementById('site-nav');
+      btn?.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!open));
+        navEl?.classList.toggle('open', !open);
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .site-header { border-bottom: 1px solid var(--line); background: rgba(11,22,34,0.92); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 15px; font-weight: 700; min-height: 44px; }
+  .mark { width: 32px; height: 32px; border: 1.5px solid var(--accent); display: inline-flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .menu-btn { display: none; }
+  .links { display: flex; align-items: center; gap: 26px; font-family: var(--mono); font-size: 14px; }
+  .links a:not(.btn) { color: var(--muted); text-decoration: none; padding: 10px 0; }
+  .links a:not(.btn):hover, .links a[aria-current='page'] { color: var(--text); }
+  .links a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; }
+  .links .btn { min-height: 44px; padding: 0 16px; }
+  @media (max-width: 860px) {
+    .bar { flex-wrap: wrap; }
+    :global(.js) .menu-btn { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1.5px solid var(--line-strong); background: transparent; color: var(--text); cursor: pointer; }
+    :global(.js) .menu-btn[aria-expanded='true'] { border-color: var(--accent); }
+    .links { flex-basis: 100%; flex-direction: column; align-items: stretch; gap: 0; }
+    :global(.js) .links { display: none; }
+    :global(.js) .links.open { display: flex; }
+    .links a:not(.btn) { font-size: 17px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .links .btn { margin-top: 14px; min-height: 48px; }
+  }
+  .site-footer { border-top: 1px solid var(--line); background: var(--bg); }
+  .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 24px; font-size: 12px; color: var(--faint); }
+</style>

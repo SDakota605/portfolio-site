@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const services = [
+  ['Automation roadmap', 'Find the processes worth automating, size the savings and rank them, so the first build pays for itself.'],
+  ['Automation builds', 'UiPath and Power Automate bots, now with AI steps for the exceptions rules can\'t handle.'],
+  ['AI integration', 'Document search and assistants over your own files, in the cloud or fully private on your own hardware.'],
+  ['HR & payroll automation', 'Reconciliations, variance checks and filings, from someone who has run payroll tax at enterprise scale.'],
+];
+const steps = [
+  ['01', 'Discovery call', '30 minutes on the process, the systems and what success looks like.'],
+  ['02', 'Fixed-fee proposal', 'Scope, timeline, price and the number we\'ll measure, in writing.'],
+  ['03', 'Build with weekly demos', 'You see it working every week, on your data, in your environment.'],
+  ['04', 'Handover', 'Runbook, training and measured results; an optional retainer for upkeep.'],
+];
+const book = site.bookingLink || `mailto:${site.email}?subject=Discovery%20call`;
+---
+<Base title="Work with me" current="/work-with-me" description="Automation and AI consulting for 50–500-person companies in Tampa Bay and remote US.">
+  <section class="wrap section" style="padding-bottom:56px">
+    <p class="fig rule">Consulting · Tampa Bay and remote US</p>
+    <h1 style="font-size:clamp(34px,4.6vw,56px);letter-spacing:-0.03em;line-height:1.08;max-width:900px">Automation and AI for 50–500-person companies that don't want to build a whole team for it</h1>
+    <p class="lede" style="font-size:19px">I scope, build and hand over working systems: bots, data pipelines and private AI that run inside your existing tools. Fixed-fee projects first, with an optional retainer after.</p>
+    <div class="btns"><a class="btn primary" href={book}>Book a 30-minute call</a><a class="btn" href="/projects/depo-poc">See a case study</a></div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap section">
+      <p class="fig">Fig. 02 · What I do</p>
+      <div class="panel grid4">
+        {services.map(([t, d]) => <div><h2>{t}</h2><p class="muted">{d}</p></div>)}
+      </div>
+      <p class="muted">{site.startingPrice ? `Engagements typically start at ${site.startingPrice}` : '[Engagements typically start at $X]'} · <a href={book} style="font-weight:600">Ask for a sample scope</a></p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <p class="fig">Fig. 03 · How an engagement works</p>
+      <ol class="flow">
+        {steps.map(([n, t, d]) => <li><span class="mono faint">{n}</span><h2>{t}</h2><p class="muted">{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap section data">
+      <div class="data-head"><h2 class="h2-sm">How I handle your data</h2><p class="muted">For legal, payroll and finance work, where your data goes matters as much as what gets built.</p></div>
+      <ul>
+        <li>I work inside your environment through accounts you control and revoke at the end.</li>
+        <li>I keep no copies of your data after handover; demos use synthetic or public data only.</li>
+        <li>Private, on-premise AI is an option for anything that can't leave your network.</li>
+        <li>NDA before discovery on request. [Insurance: E&amp;O and general liability, once bound]</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section" style="gap:18px;align-items:flex-start">
+      <p class="mono faint"><span class="accent">$</span> book --discovery</p>
+      <h2 class="h2">Have a process that eats hours every week?</h2>
+      <p class="lede" style="font-size:18px">Tell me about it on a 30-minute call. You'll leave with a straight answer on whether it's worth automating.</p>
+      <div class="btns"><a class="btn primary" href={book}>Book a call</a><a class="btn mono" href={`mailto:${site.email}`}>{site.email}</a></div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .grid4 > div { padding: 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+  .grid4 > div:last-child { border-right: 0; }
+  .grid4 h2, .flow h2 { font-size: 19px; }
+  .grid4 p, .flow p { font-size: 15px; }
+  .flow { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .flow li { border-top: 2px solid var(--accent); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .flow span { font-size: 13px; }
+  .data { flex-direction: row; flex-wrap: wrap; gap: 40px; }
+  .data-head { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; }
+  .data ul { flex: 999 1 520px; margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; color: var(--text-2); }
+</style>

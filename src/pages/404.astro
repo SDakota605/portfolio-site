@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found">
+  <section class="wrap section" style="min-height:60vh;justify-content:center">
+    <p class="mono faint"><span class="accent">$</span> cd {Astro.url.pathname}</p>
+    <p class="mono" style="color:var(--bad)">bash: no such file or directory</p>
+    <h1 style="font-size:clamp(34px,4.6vw,52px)">That page doesn't exist.</h1>
+    <div class="btns"><a class="btn primary" href="/">Go home</a><a class="btn" href="/projects">See projects</a></div>
+  </section>
+</Base>

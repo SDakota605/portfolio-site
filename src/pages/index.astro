@@ -1,0 +1,195 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { site, experience, skills, certifications, education } from '../data/site';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((p) => p.data.featured).slice(0, 3);
+const more = all.filter((p) => !p.data.featured).slice(0, 3);
+const count = (s: string) => all.filter((p) => p.data.status === s).length;
+const pad = (s: string, n: number) => s + ' '.repeat(Math.max(1, n - s.length));
+const shortArea = (t: string[]) => t.slice(0, 2).join('+');
+const termRows = all.filter((p) => p.data.featured || p.data.status === 'Shipped').slice(0, 4);
+---
+<Base current="/">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="fig rule dim">Fig. 01 · Automation &amp; AI engineer · Tampa Bay, FL</p>
+      <h1>I take automation and AI from <span class="accent">demo</span> to <span class="accent">production</span>, inside the systems a business already runs.</h1>
+      <p class="hero-lede">Four years building automation and analytics for Johnson &amp; Johnson, JPMorgan and Bristol Myers Squibb, after years in payroll, tax and data operations. Now RPA, data pipelines and AI tools whose output is cited and checked.</p>
+      <div class="btns">
+        <a class="btn primary" href={site.resume}>View resume</a>
+        <a class="btn" href="#work">See featured work ↓</a>
+      </div>
+    </div>
+    <div class="panel term" role="img" aria-label={`Terminal listing project status: ${termRows.map((p) => `${p.data.title} ${p.data.status}`).join(', ')}. ${all.length} projects in total.`}>
+      <div class="term-bar" aria-hidden="true"><span><i></i><i></i><i></i> ghostty · anvil</span><span>Rev. 2026.11</span></div>
+      <div class="term-body mono" aria-hidden="true">
+        <div><span class="accent">$</span> portfolio status --featured</div>
+        <div class="faint" style="margin-top:6px">{pad('PROJECT', 15)}{pad('AREA', 16)}STAGE</div>
+        {termRows.map((p) => (
+          <div>{pad(p.id, 15)}{pad(shortArea(p.data.tags), 16)}<span class={p.data.status === 'Shipped' ? 'st-shipped' : 'accent'}>{p.data.status === 'Shipped' ? 'shipped' : p.data.status === 'Planned' ? 'planned' : 'building'}</span></div>
+        ))}
+        <div class="faint summary" style="margin-top:10px">{all.length} projects · {count('Shipped')} shipped · {count('In progress')} building · {count('Planned')} planned</div>
+        <div><span class="accent">$</span> <span class="cursor"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap glance" aria-label="At a glance">
+    <figure class="panel photo">
+      <img src="/images/headshot-square.webp" alt="Blake Reimnitz" width="148" height="148" />
+      <figcaption class="mono"><span class="cap-full">Blake Reimnitz<br />Automation &amp; AI engineer<br /></span>Fig. 00 · B.R.</figcaption>
+    </figure>
+    <dl class="panel spec">
+      <div><dt>Looking for</dt><dd>FDE · AI automation · Data</dd></div>
+      <div><dt>Where</dt><dd>Tampa Bay · Remote · Travel</dd></div>
+      <div><dt>Core stack</dt><dd>Python · SQL · UiPath · Claude API · Postgres</dd></div>
+      <div><dt>Status</dt><dd><span class="dot" aria-hidden="true"></span>Available now</dd></div>
+    </dl>
+  </section>
+
+  <section id="work" class="band tint">
+    <div class="wrap section">
+      <div class="head-row">
+        <div>
+          <p class="fig">Fig. 02 · Featured work</p>
+          <h2 class="h2">Three projects, each built like a client engagement</h2>
+          <p class="lede">AI with guardrails, a hand-built data pipeline, and RPA feeding a model that keeps improving. This set rotates as new work ships.</p>
+        </div>
+        <a class="mono" href="/projects">ls ./projects →</a>
+      </div>
+      <div class="cards">
+        {featured.map((p, i) => <ProjectCard project={p} variant="sheet" sheet={`0${i + 1} / 0${featured.length}`} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <div class="head-row">
+        <h2 class="h2-sm">More projects</h2>
+        <a class="mono" href="/projects">All {all.length} →</a>
+      </div>
+      <ul class="panel more">
+        {more.map((p) => (
+          <li>
+            <strong>{p.data.title}</strong>
+            <span class="muted">{p.data.blurb}</span>
+            <span class="mono faint">{p.data.area}</span>
+            <span class={`mono st-${p.data.status.toLowerCase().replace(' ', '-')}`}>{p.data.status}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="experience" class="band tint">
+    <div class="wrap section exp">
+      <div class="exp-intro">
+        <p class="fig">Fig. 03 · Experience</p>
+        <h2 class="h2-sm">Regulated, zero-error data work</h2>
+        <p class="muted">Payroll, tax and data governance at large employers, where nothing is allowed to be off by a cent. That's where I learned to start fast and automate carefully.</p>
+        <a href={site.resume} style="font-weight:600">Download the full resume (PDF)</a>
+      </div>
+      <ol class="timeline">
+        {experience.map((j) => (
+          <li>
+            <span class="mono faint when">{j.when}</span>
+            <div><h3>{j.role}</h3><p class="muted">{j.line}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section">
+      <h2 class="h2-sm">Skills</h2>
+      <div class="panel skills">
+        {skills.map((s) => (
+          <div><h3 class="mono accent">{s.group}</h3><p class="muted">{s.items}</p></div>
+        ))}
+      </div>
+      <div class="creds muted">
+        <p><strong>Certifications in progress:</strong> {certifications}</p>
+        <p><strong>Education:</strong> {education}</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band tint">
+    <div class="wrap section contact">
+      <p class="mono faint"><span class="accent">$</span> contact --role fde</p>
+      <h2 class="h2">Hiring for an FDE, AI automation or data role?</h2>
+      <p class="lede" style="font-size:18px">I'd like to hear about it. The resume has the details; email is the fastest way to reach me.</p>
+      <div class="btns">
+        <a class="btn primary" href={site.resume}>Download resume (PDF)</a>
+        <a class="btn mono" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+        <a class="btn" href={site.github}>GitHub</a>
+      </div>
+      <p class="faint" style="font-size:15px">Also taking consulting projects for 50–500-person companies. <a href="/work-with-me" style="font-weight:600">./work-with-me</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { padding-top: 96px; padding-bottom: 56px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .hero-copy { flex: 999 1 540px; min-width: 0; display: flex; flex-direction: column; gap: 26px; }
+  .hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.04; letter-spacing: -0.03em; }
+  .hero-lede { font-size: 19px; color: var(--muted); max-width: 620px; }
+  .term { flex: 1 1 400px; min-width: 0; font-size: 13px; line-height: 1.8; }
+  .term-bar { display: flex; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1.5px solid var(--line-strong); font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .term-bar i { display: inline-block; width: 9px; height: 9px; border: 1.5px solid var(--line-strong); margin-right: 5px; }
+  .term-body { padding: 16px 18px; white-space: nowrap; overflow-x: auto; }
+  .cursor { display: inline-block; width: 8px; height: 15px; background: var(--text); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }
+
+  .glance { padding-bottom: 88px; display: flex; flex-wrap: wrap; }
+  .photo { margin: 0; flex: 0 0 auto; border-right: 0; }
+  .photo img { width: 148px; height: 148px; object-fit: cover; }
+  .photo figcaption { padding: 6px 10px; border-top: 1px solid var(--line); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .glance .spec { flex: 1 1 560px; min-width: 0; background: rgba(11,22,34,0.85); }
+  .dot { display: inline-block; width: 8px; height: 8px; background: var(--ok); margin-right: 8px; }
+  .cap-full { display: none; }
+  .term-body .summary { white-space: normal; }
+  @media (max-width: 760px) {
+    .term { font-size: 12px; }
+    .photo { border-right: 1.5px solid var(--line-strong); border-bottom: 0; display: flex; align-items: stretch; }
+    .photo img { width: 104px; height: 104px; }
+    .photo figcaption { border-top: 0; border-left: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; padding: 12px 16px; line-height: 1.7; }
+    .cap-full { display: inline; color: var(--text); font-size: 12px; letter-spacing: 0.02em; text-transform: none; }
+    .glance { flex-direction: column; }
+    .glance .spec { flex: 1 1 auto; }
+  }
+
+  .more { list-style: none; margin: 0; padding: 0; background: rgba(14,28,43,0.9); }
+  .more li { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 2.6fr) minmax(0, 1fr) 110px; gap: 24px; align-items: baseline; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .more li:last-child { border-bottom: 0; }
+  .more strong { font-size: 17px; font-weight: 600; }
+  .more span { font-size: 15px; }
+  .more .mono { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  @media (max-width: 860px) { .more li { grid-template-columns: 1fr auto; gap: 6px 16px; } .more li > span:nth-child(2) { grid-column: 1 / -1; } }
+
+  .exp { flex-direction: row; flex-wrap: wrap; gap: 48px; }
+  .exp-intro { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  .timeline { flex: 999 1 600px; min-width: 0; margin: 0; padding: 0; list-style: none; border-left: 1.5px solid var(--line-strong); }
+  .timeline li { position: relative; display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 18px 0 18px 28px; border-bottom: 1px solid var(--line); }
+  .timeline li::before { content: ''; position: absolute; left: -6px; top: 25px; width: 9px; height: 9px; background: var(--bg); border: 1.5px solid var(--accent); }
+  .when { flex: 0 0 110px; font-size: 13px; padding-top: 2px; }
+  .timeline li > div { flex: 1 1 340px; min-width: 0; }
+  .timeline h3 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.35; }
+  .timeline p { margin-top: 6px; font-size: 15px; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); background: rgba(14,28,43,0.9); }
+  .skills > div { padding: 22px; border-right: 1px solid var(--line); }
+  .skills > div:last-child { border-right: 0; }
+  .skills h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+  .skills p { font-size: 15px; line-height: 1.7; }
+  .creds { display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px; }
+  .creds strong { color: var(--text); font-weight: 600; }
+  .contact { gap: 20px; align-items: flex-start; }
+</style>

@@ -1,0 +1,6 @@
+---
+interface Props { status: 'Shipped' | 'In progress' | 'Planned' }
+const { status } = Astro.props;
+const cls = status.toLowerCase().replace(' ', '-');
+---
+<span class={`tag ${cls}`}>{status}</span>

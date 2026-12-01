@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, certifications } from '../data/site';
+
+const steps = [
+  ['01', 'Start fast, ship early', 'I know the implementation lifecycle well enough to get a first working version in front of users in days, then improve it with them.'],
+  ['02', 'Measure it', 'Every build has a number: hours saved, errors caught, an eval that fails the build when quality drops. Bad numbers get published too.'],
+  ['03', 'Keep a person in charge', 'Automation does the volume; people approve what matters. Data stays where the business needs it, on-prem if it has to.'],
+];
+const now = [
+  ['Building', 'depo-poc, a cited, checked deposition summary tool', '/projects/depo-poc'],
+  ['Also building', 'GovCon ETL and Bid Radar, plus an MCP lab for connecting agents to SQL Server and UiPath', '/projects'],
+  ['Learning', 'LoRA fine-tuning on my own GPU, and Rust', ''],
+  ['Certifying', certifications, ''],
+  ['Looking for', 'a forward deployed engineering, AI automation or data analytics role. Remote, travel welcome, relocation considered.', ''],
+];
+const interests = [
+  ['Home lab', 'An 18U rack in the house. It will host the depo-poc demo behind a Cloudflare Tunnel.'],
+  ['Local LLMs', 'Fine-tuning and running open models on my own hardware. I think on-prem AI is where a lot of companies end up.'],
+  ['Linux', 'Daily driver is Anvil, my own Arch Linux and Hyprland build, kept in a dotfiles repo.'],
+  ['Quant trading', 'A personal Python project for testing trading strategies on market data.'],
+  ['Gulf Coast fishing', '[One line: favorite spot or catch]'],
+  ['Engines and builds', '[One line: current build]'],
+];
+---
+<Base title="About" current="/about" description="Blake Reimnitz: payroll and data operations turned automation and AI engineer, based in Tampa Bay.">
+  <section class="wrap intro">
+    <figure class="panel portrait">
+      <img src="/images/headshot-portrait.webp" alt="Blake Reimnitz smiling, in a navy shirt in front of palm fronds" width="960" height="1200" />
+      <figcaption class="mono"><span>Fig. 00 · Blake Reimnitz</span><span>Tampa Bay, FL</span></figcaption>
+    </figure>
+    <div class="intro-copy">
+      <p class="fig rule">About</p>
+      <h1>Hi, I'm Blake. I automate the work nobody can afford to get wrong.</h1>
+      <p>I started in payroll operations, where a wrong number means someone doesn't get paid. That's where I learned to automate: Alteryx and SQL first, then Power Automate, UiPath and Python, across payroll, tax and data governance at Johnson &amp; Johnson, JPMorgan and Bristol Myers Squibb, plus a lot of consulting and setup projects along the way.</p>
+      <p>Now I build AI into that same kind of work: tools whose answers come with a citation, a check and a person who signs off. I fine-tune and run models on my own hardware as well as in the cloud, and I care most about getting something useful into people's hands fast.</p>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap section">
+      <p class="fig">Fig. 02 · How I work</p>
+      <ol class="panel steps">
+        {steps.map(([n, t, d]) => <li><span class="mono accent">{n}</span><h2>{t}</h2><p class="muted">{d}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section now">
+      <div class="now-head"><h2 class="h2-sm">Right now</h2><p class="mono faint" style="font-size:13px">updated Nov 2026</p></div>
+      <ul>
+        {now.map(([k, v, href]) => <li><strong>{k}</strong> {href ? <a href={href}>{v}</a> : v}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap section">
+      <div><h2 class="h2-sm">Outside work</h2><p class="muted" style="margin-top:8px">Most of these end up feeding back into the day job.</p></div>
+      <div class="cards">
+        {interests.map(([t, d]) => (
+          <article class="panel sheet">
+            <div class="shot" role="img" aria-label={`${t} photo placeholder`}>[PHOTO]</div>
+            <div class="body"><h3 style="font-size:19px">{t}</h3><p class="blurb">{d}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap section" style="gap:18px;align-items:flex-start">
+      <p class="mono faint"><span class="accent">$</span> contact</p>
+      <h2 class="h2">Let's talk</h2>
+      <p class="lede" style="font-size:18px">Hiring for a role, or have a process that needs automating? Email is the fastest way to reach me.</p>
+      <div class="btns">
+        <a class="btn primary mono" href={`mailto:${site.email}`}>{site.email}</a>
+        <a class="btn" href={site.linkedin}>LinkedIn</a>
+        <a class="btn" href={site.resume}>Resume</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-top: 80px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-start; }
+  .portrait { flex: 1 1 280px; max-width: 380px; margin: 0; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  .portrait figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-top: 1.5px solid var(--line-strong); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+  .intro-copy { flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.7; color: var(--text-2); }
+  .intro-copy h1 { font-size: clamp(34px, 4.6vw, 52px); letter-spacing: -0.03em; line-height: 1.08; color: var(--text); }
+  .steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .steps li { padding: 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+  .steps li:last-child { border-right: 0; }
+  .steps h2 { font-size: 20px; }
+  .steps p { font-size: 15px; }
+  .now { flex-direction: row; flex-wrap: wrap; gap: 48px; }
+  .now-head { flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px; }
+  .now ul { flex: 999 1 560px; margin: 0; padding: 0; list-style: none; }
+  .now li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; color: var(--muted); }
+  .now li strong { color: var(--text); font-weight: 600; margin-right: 6px; }
+  .now li:last-child { border-bottom: 0; }
+</style>

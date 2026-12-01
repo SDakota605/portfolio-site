@@ -1,0 +1,55 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import StatusTag from '../../components/StatusTag.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => p.data.caseStudy);
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+const { project } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+---
+<Base title={`Case study — ${p.title}`} current="/projects" description={p.blurb}>
+  <article>
+    <header class="wrap cs-head">
+      <a href="/projects" class="mono" style="font-size:14px">← cd ../projects</a>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+        <p class="fig">Case study · {p.area}</p>
+        <StatusTag status={p.status} />
+      </div>
+      <h1>{p.title}</h1>
+      <p class="cs-lede">{p.blurb}</p>
+      {p.status !== 'Shipped' && (
+        <p class="panel cs-note"><span aria-hidden="true" class="pulse"></span>The hosted build is underway. The live demo, a recorded walkthrough and the results below go up when it ships.</p>
+      )}
+      <div class="btns">
+        <a class="btn primary" href={p.repo ?? site.github}>Follow the build on GitHub</a>
+        <a class="btn" href={site.resume}>Download resume</a>
+      </div>
+      <div class="panel shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>
+    </header>
+    <div class="wrap">
+      <div class="prose"><Content /></div>
+    </div>
+    <section class="wrap section" style="padding-top:40px">
+      <h2 class="h2-sm" style="font-size:26px">Want the full walkthrough?</h2>
+      <p class="muted" style="font-size:17px">I'll do a live run on a case you pick and walk through the decisions behind it.</p>
+      <div class="btns"><a class="btn primary" href={`mailto:${site.email}`}>Get in touch</a><a class="btn" href="/projects">More projects</a></div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .cs-head { max-width: 880px; padding-top: 72px; padding-bottom: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .cs-head h1 { font-size: clamp(36px, 4.8vw, 56px); letter-spacing: -0.03em; }
+  .cs-lede { font-size: 21px; line-height: 1.55; color: var(--text-2); }
+  .cs-note { display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 16px; color: var(--muted); }
+  .pulse { flex: none; width: 8px; height: 8px; background: var(--accent); }
+  .shot { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 13px; color: var(--faint); margin-top: 12px; }
+  .prose { margin: 0 auto; }
+  article > .wrap > .prose { max-width: 832px; }
+  .section { max-width: 880px; }
+</style>

@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import StatusTag from './StatusTag.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  variant?: 'sheet' | 'compact';
+  sheet?: string; // e.g. "01 / 03"
+}
+const { project, variant = 'compact', sheet } = Astro.props;
+const p = project.data;
+const href = p.caseStudy ? `/projects/${project.id}` : p.repo;
+const linkLabel = p.caseStudy ? 'Read the case study →' : 'View on GitHub →';
+const statusClass = `st-${p.status.toLowerCase().replace(' ', '-')}`;
+---
+<article class="panel sheet" data-tags={p.tags.join(' ')}>
+  {variant === 'sheet' && (
+    <div class="shot" role="img" aria-label={`${p.title} screenshot placeholder`}>[{p.shot ?? 'SCREENSHOT · AT LAUNCH'}]</div>
+  )}
+  <div class="body">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+      <span class="mono faint" style="font-size:12px">{p.path}</span>
+      {variant === 'compact' && <StatusTag status={p.status} />}
+    </div>
+    <h3>{p.title}</h3>
+    <p class="blurb">{p.blurb}</p>
+    {variant === 'compact' && <p class="shows"><strong>Shows:</strong> {p.shows}</p>}
+    <p class="stack">{p.stack}</p>
+    {href ? <a class="cta" href={href}>{linkLabel}</a> : <span class="pending">{p.pending ?? '[Write-up coming]'}</span>}
+  </div>
+  {variant === 'sheet' && (
+    <div class="titleblock">
+      <div><span class="lbl">Sheet</span>{sheet}</div>
+      <div><span class="lbl">Area</span>{p.area}</div>
+      <div><span class="lbl">Status</span><span class={statusClass}>{p.status}</span></div>
+    </div>
+  )}
+</article>
