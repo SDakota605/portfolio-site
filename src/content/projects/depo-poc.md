@@ -11,7 +11,7 @@ shows: client-style scoping, LLM citations and evals, guardrails for a regulated
 stack: Claude API · FastAPI · Postgres + pgvector · DeepEval
 shot: APP SCREENSHOT · AT LAUNCH
 caseStudy: true
-# demo: https://depo.blakereimnitz.com   # uncomment once the Cloudflare Tunnel is live; adds an "Open the live demo" button
+demo: https://depo.blakereimnitz.com/public   # the public, read-only summaries; everything else is behind Cloudflare Access
 ---
 
 ## The engagement
